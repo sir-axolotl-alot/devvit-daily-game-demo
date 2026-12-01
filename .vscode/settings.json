@@ -1,0 +1,10 @@
+{
+  // Use the repository's formatter for TypeScript files opened in VS Code.
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  // Allow VS Code to fetch schemas referenced by project configuration files.
+  "json.schemaDownload.enable": true,
+  // Point the editor at this project's installed TypeScript version.
+  "typescript.tsdk": "node_modules/typescript/lib"
+}

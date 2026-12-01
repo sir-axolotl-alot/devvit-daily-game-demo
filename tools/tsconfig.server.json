@@ -1,0 +1,23 @@
+{
+  // Server code has Node globals and owns Redis, Reddit, and route handlers.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../dist/types/server",
+    "tsBuildInfoFile": "../dist/types/server/tsconfig.tsbuildinfo",
+    "customConditions": [],
+    "types": ["node"],
+    "exactOptionalPropertyTypes": false,
+    "rootDir": "../src/server"
+  },
+  "include": [
+    "../src/server/**/*",
+    "../src/server/config/daily-words.json",
+    "../src/server/game/webster-5-letter.json"
+  ],
+  "exclude": [],
+  "references": [
+    {
+      "path": "./tsconfig.shared.json"
+    }
+  ]
+}

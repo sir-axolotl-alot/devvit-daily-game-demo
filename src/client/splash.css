@@ -1,0 +1,53 @@
+/* Shared palette and typography tie the feed card to game.css. */
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #202124;
+  background: #f6f7f8;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+/* Reddit embeds this compact card in the feed, so center it without a full page. */
+body {
+  min-height: 260px;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: radial-gradient(circle at 50% -50%, #ffffff 0, #f6f7f8 62%);
+}
+
+/* A single card keeps the inline entry point lightweight and easy to scan. */
+.splash-card {
+  width: min(100%, 580px);
+  padding: 24px 28px;
+  border: 1px solid #e2e4e7;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(25 35 45 / 5%);
+  text-align: center;
+}
+
+/* Small visual mark that works at both feed and mobile widths. */
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #538d4e;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.eyebrow { margin: 0 0 4px; color: #667085; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(25px, 7vw, 34px); letter-spacing: -.04em; }
+.intro { max-width: 420px; margin: 10px auto 20px; color: #667085; font-size: 15px; line-height: 1.5; }
+button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #202124; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+button:hover { background: #393b40; }
+button span { margin-left: 8px; }
+.footnote { margin: 14px 0 0; color: #9298a1; font-size: 12px; }

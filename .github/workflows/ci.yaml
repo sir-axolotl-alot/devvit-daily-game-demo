@@ -1,0 +1,40 @@
+# https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
+name: CI
+
+# Validate changes submitted to main. Pull requests run the same checks before merge.
+on:
+  push:
+    branches: ['main']
+  pull_request:
+    branches: ['main']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # Checkout without retaining a repository token in later steps.
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      # Use the same Node major version required by the project engines field.
+      - name: Install Node.js
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: 24.18.0
+      # Install the lockfile's dependencies without printing funding prompts.
+      - name: Install Dependencies
+        run: npm install --no-fund
+      - parallel:
+          # Keep independent static checks and the production build separate.
+          - name: Typecheck
+            run: npm run test:types
+          - name: Lint
+            run: npm run lint
+          - name: Unit Test
+            run: npm run test:unit
+          - name: Build
+            run: npm run build

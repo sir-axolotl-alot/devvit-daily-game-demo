@@ -1,0 +1,11 @@
+{
+  "files": [],
+  // Build each runtime as a separate TypeScript project while sharing the
+  // game-rules project between client and server.
+  "references": [
+    { "path": "./tools/tsconfig.client.json" },
+    { "path": "./tools/tsconfig.server.json" },
+    { "path": "./tools/tsconfig.shared.json" },
+    { "path": "./tools/tsconfig.vite.json" }
+  ]
+}
